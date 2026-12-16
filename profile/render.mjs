@@ -182,9 +182,9 @@ const GLYPHS = {
   7: ['#####', '....#', '...#.', '..#..', '.#...', '.#...', '.#...'],
   8: ['.###.', '#...#', '#...#', '.###.', '#...#', '#...#', '.###.'],
   9: ['.###.', '#...#', '#...#', '.####', '....#', '....#', '.###.'],
-  ' ': ['.....', '.....', '.....', '.....', '.....', '.....', '.....'],
+  ' ': ['...', '...', '...', '...', '...', '...', '...'],
   '-': ['.....', '.....', '.....', '.###.', '.....', '.....', '.....'],
-  '.': ['.....', '.....', '.....', '.....', '.....', '.##..', '.##..'],
+  '.': ['..', '..', '..', '..', '..', '##', '##'],
 };
 
 // ---------- card builder ----------
@@ -358,19 +358,22 @@ function header(theme) {
   );
 
   // Name: a random contribution graph whose squares then spell the name.
-  const name = config.shortName.toUpperCase().slice(0, 8);
+  // Glyphs are 5 columns wide except punctuation and spaces; one empty column between glyphs.
+  const glyphs = [...config.shortName.toUpperCase().slice(0, 10)].map((ch) => GLYPHS[ch] ?? GLYPHS[' ']);
   const padX = 2, padY = 2;
-  const cols = [...name].length * 6 - 1 + padX * 2;
+  const cols = glyphs.reduce((w, g) => w + g[0].length + 1, -1) + padX * 2;
   const rows = 7 + padY * 2;
-  const NX = 420, NY = 40, avail = 820;
+  const NX = 420, avail = 820;
   const np = Math.min(22, Math.floor(avail / cols));
   const nq = Math.round(np * 0.78);
+  // Centre the name, role and location block beside the 340px photo.
+  const NY = Math.round(40 + Math.max(0, 340 - (rows * np + 78)) / 2);
   const on = new Set();
-  [...name].forEach((ch, li) =>
-    (GLYPHS[ch] ?? GLYPHS[' ']).forEach((line, gy) =>
-      [...line].forEach((px, gx) => px === '#' && on.add(`${padX + li * 6 + gx},${padY + gy}`)),
-    ),
-  );
+  let gx0 = padX;
+  for (const g of glyphs) {
+    g.forEach((line, gy) => [...line].forEach((px, gx) => px === '#' && on.add(`${gx0 + gx},${padY + gy}`)));
+    gx0 += g[0].length + 1;
+  }
   const rnd = rng(config.username);
   const lit = 1.4; // name starts lighting up here, column by column
   c.life('gr', { start: 0, dur: 0.25, end: lit, out: 0.3, from: 'opacity:0;transform:scale(.2)', to: 'opacity:1;transform:none' });
