@@ -1,0 +1,74 @@
+{
+  "username": "MuhammedRiyash",
+  "shortName": "RIYASH",
+  "fullName": "Muhammed Riyash J",
+  "role": "Full-stack developer: headless commerce, payments and AI apps",
+  "location": "Bengaluru, India",
+  "photo": {
+    "file": "avatar.jpg",
+    "crop": { "left": 110, "top": 30, "size": 790 }
+  },
+  "about": [
+    { "message": "building an AI content SaaS on the Claude and OpenAI APIs", "date": "today" },
+    { "message": "shipping Astro + Preact storefronts and Laravel commerce at Zethic", "date": "this week" },
+    { "message": "launched 360 Home Healthcare: OTP booking, encrypted patient data", "date": "2026" },
+    { "message": "joined Zethic Technologies as a full-stack developer", "date": "Feb 2026" },
+    { "message": "freelance: 12+ WordPress and Shopify sites, 3 custom plugins", "date": "2023-2025" },
+    { "message": "init: full-stack developer intern, Besant Technologies", "date": "Jan 2023" }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Astro", "icon": "astro" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Laravel", "icon": "laravel" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "Prisma", "icon": "prisma" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "Playwright", "icon": "playwright" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Claude", "icon": "claude" }
+  ],
+  "projects": [
+    {
+      "name": "360 Home Healthcare",
+      "url": "https://github.com/MuhammedRiyash/doc2home-showcase",
+      "description": "Live home-healthcare marketplace: OTP booking, provider KYC, AES-256-GCM encrypted patient data.",
+      "language": "TypeScript",
+      "tags": ["nextjs", "prisma", "postgresql"]
+    },
+    {
+      "name": "Fiomis",
+      "url": "https://github.com/MuhammedRiyash/fiomis-showcase",
+      "description": "Headless clothing store on Medusa v2: Razorpay webhooks, GST invoicing, stock ledger.",
+      "language": "TypeScript",
+      "tags": ["astro", "medusa", "razorpay"]
+    },
+    {
+      "name": "Inventra",
+      "url": "https://github.com/MuhammedRiyash/inventra-showcase",
+      "description": "Inventory SaaS for SMB retail: purchase orders, warehouses, JIT, billing, 15+ KPIs.",
+      "language": "TypeScript",
+      "tags": ["nextjs", "saas", "rbac"]
+    },
+    {
+      "name": "Portfolio",
+      "url": "https://github.com/MuhammedRiyash/Portfolio",
+      "description": "My portfolio: case studies, printable CV, three.js and GSAP with a no-JS fallback.",
+      "language": "TypeScript",
+      "tags": ["astro", "gsap", "threejs"]
+    }
+  ],
+  "links": [
+    { "label": "Portfolio", "icon": "globe", "url": "https://md-riyash-portfolio.vercel.app/" },
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/MuhammedRiyash" },
+    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/muhammedriyash" },
+    { "label": "Email", "icon": "gmail", "url": "mailto:thisismd.riyash@gmail.com" }
+  ],
+  "hideLanguages": ["HTML", "CSS"]
+}
